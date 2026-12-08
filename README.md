@@ -1,44 +1,38 @@
-# Software Design Patterns Repository
+# Software Design Patterns in Java
 
-Welcome to the Software Design Patterns repository! This repository showcases Java implementations of fundamental design patterns including Builder, Singleton, MVC, and Factory patterns.
+Short examples of the Builder, Factory, Singleton and MVC patterns, plus an object-oriented ATM case study.
 
-## Design Patterns Implemented
+## Contents
+| Folder | Pattern | Example |
+|---|---|---|
+| `Builder (1)/` | Builder | `Waiter` (director) assembles a pizza using a `HawaiianPizzaBuilder` |
+| `factory (1)/` | Factory | `PostFactory` creates a `BlogPost` or `NewsPost` from a type name |
+| `Singleton/` | Singleton (lazy initialisation) | `SingletonTest` shows both references are the same object |
+| `MVC-A/MVC-A/src/` | Model-View-Controller | Reads a student's name and roll number in Swing dialogs and prints them |
+| `ATM/` | Inheritance and composition | Console ATM with balance inquiry, withdrawal and deposit |
 
-### 1. Builder Pattern
+## Run
+Compile and run inside a folder:
+```bash
+cd Singleton
+javac *.java && java SingletonTest
+```
+| Folder | Main class |
+|---|---|
+| `Builder (1)` | `Main` |
+| `factory (1)` | `Client` |
+| `Singleton` | `SingletonTest` |
+| `MVC-A/MVC-A/src` | `Main` |
+| `ATM` | `ATMCaseStudy` |
 
-#### Builder Pattern Example
+## ATM demo accounts
+| Account | PIN | Available | Total |
+|---|---|---|---|
+| 12345 | 54321 | $1000 | $1200 |
+| 98765 | 56789 | $200 | $200 |
 
-- **Builder interface:** Defines methods for building complex objects step by step.
-- **Concrete Builders:** Implement the `Builder` interface to construct specific types of objects.
-- **Director class:** Coordinates the building process using a `Builder` object.
+The deposit amount is entered in cents. The dispenser starts with 500 $20 notes.
 
-### 2. Singleton Pattern
-
-#### Singleton Pattern Example
-
-- **Singleton class:** Ensures only one instance of a class exists throughout the program.
-- **Static instance:** Provides a global point of access to the singleton instance.
-- **Lazy initialization:** Demonstrates both eager and lazy initialization approaches.
-
-### 3. MVC (Model-View-Controller) Pattern
-
-#### MVC Pattern Example
-
-- **Model:** Represents the data and business logic.
-- **View:** Presents the data to the user.
-- **Controller:** Handles user input and updates the model and view accordingly.
-- **Example application:** Demonstrates how MVC separates concerns in a GUI application using Swing.
-
-### 4. Factory Pattern
-
-#### Factory Pattern Example
-
-- **Factory interface:** Declares a method for creating objects.
-- **Concrete factories:** Implement the `Factory` interface to produce specific types of objects.
-- **Client class:** Uses the factory to create objects without specifying the exact class of the object that will be created.
-
-
-
-## Author
-
-- Created by HASNAIN SALEEM
+## Notes
+- `factory (1)/Client.java` does not compile as committed: it calls an undefined `post.abc()`. Remove that line to run it.
+- `Waiter.constructPizza()` has the topping step commented out, so the printed pizza has no topping.
